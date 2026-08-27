@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  base-rpc-bridge:
+    build: .
+    container_name: webgravity-base-bridge
+    environment:
+      - BASE_RPC_URL=${BASE_RPC_URL:-https://mainnet.base.org}
+      - OLLAMA_HOST=${OLLAMA_HOST:-http://host.docker.internal:11434}
+      - LOG_LEVEL=INFO
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    networks:
+      - webgravity-ai-net
+
+networks:
+  webgravity-ai-net:
+    driver: bridge
